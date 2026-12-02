@@ -31,5 +31,8 @@ void xyscanfstr(int x, int y, const char* mask, char* str);
 void xyscanfint(int x, int y, const char* mask, int* number);
 void xyscanfloat(int x, int y, const char* mask, float* number);
 char xygetch(int x, int y);
-
+void iniciar_interatividade(void);
+int ler_tecla(void);
+void mover_raquete(int *posicao, int direcao, int tamanho, int linhas);
+void definir_espera(int ativa);
 #endif

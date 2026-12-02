@@ -164,10 +164,10 @@ void xyscanfloat(int x, int y, const char* mask, float* number) {
  * 
  */
 char xygetch(int x, int y) {
-    char ch[1];
-    mvwscanw(my_screen, x, y, "%c", ch);
-    return ch[0];
+    xygoto(x, y);
+    return (char) wgetch(my_screen);
 }
+    
 
 
 /**
@@ -239,5 +239,24 @@ void xywindow(int x1, int y1, int x2, int y2, int border) {
     xyvline(y1, x1+1, x2-1, b[z+5]);
     xyvline(y2, x1+1, x2-1, b[z+5]);
 
-    wrefresh(my_screen);
+    wrefresh(my_screen);}
+void iniciar_interatividade(void) {
+    noecho();
+    curs_set(0);
+    keypad(my_screen, TRUE);
+    nodelay(my_screen, TRUE);
 }
+
+int ler_tecla(void) {
+    return wgetch(my_screen);
+}
+void mover_raquete(int *posicao, int direcao, int tamanho, int linhas) {
+    int nova = *posicao + direcao;
+
+    if (nova >= 2 && nova + tamanho - 1 <= linhas - 2) {
+        *posicao = nova;
+    }
+    }
+void definir_espera(int ativa) {
+    nodelay(my_screen, ativa ? FALSE : TRUE);
+}  
