@@ -164,10 +164,10 @@ void xyscanfloat(int x, int y, const char* mask, float* number) {
  * 
  */
 char xygetch(int x, int y) {
-    char ch[1];
-    mvwscanw(my_screen, x, y, "%c", ch);
-    return ch[0];
+    xygoto(x, y);
+    return (char) wgetch(my_screen);
 }
+    
 
 
 /**
@@ -256,4 +256,7 @@ void mover_raquete(int *posicao, int direcao, int tamanho, int linhas) {
     if (nova >= 2 && nova + tamanho - 1 <= linhas - 2) {
         *posicao = nova;
     }
-}
+    }
+void definir_espera(int ativa) {
+    nodelay(my_screen, ativa ? FALSE : TRUE);
+}  

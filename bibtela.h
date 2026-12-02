@@ -34,5 +34,5 @@ char xygetch(int x, int y);
 void iniciar_interatividade(void);
 int ler_tecla(void);
 void mover_raquete(int *posicao, int direcao, int tamanho, int linhas);
-
+void definir_espera(int ativa);
 #endif
