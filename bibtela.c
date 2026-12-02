@@ -239,5 +239,14 @@ void xywindow(int x1, int y1, int x2, int y2, int border) {
     xyvline(y1, x1+1, x2-1, b[z+5]);
     xyvline(y2, x1+1, x2-1, b[z+5]);
 
-    wrefresh(my_screen);
+    wrefresh(my_screen);}
+void iniciar_interatividade(void) {
+    noecho();
+    curs_set(0);
+    keypad(my_screen, TRUE);
+    nodelay(my_screen, TRUE);
+}
+
+int ler_tecla(void) {
+    return wgetch(my_screen);
 }
