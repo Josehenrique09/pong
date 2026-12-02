@@ -250,3 +250,10 @@ void iniciar_interatividade(void) {
 int ler_tecla(void) {
     return wgetch(my_screen);
 }
+void mover_raquete(int *posicao, int direcao, int tamanho, int linhas) {
+    int nova = *posicao + direcao;
+
+    if (nova >= 2 && nova + tamanho - 1 <= linhas - 2) {
+        *posicao = nova;
+    }
+}
