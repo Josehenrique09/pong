@@ -79,20 +79,17 @@ int main(void) {
         bola_x += vx;
         bola_y += vy;
 
-        // Colisão com as bordas superior e inferior da matriz
-        if (bola_x <= 1 || bola_x >= LINHAS - 2) {
+        //Atualização da colisão das bolas
+        if (bola_x <= 2 || bola_x >= LINHAS - 2)
             vx = -vx;
-        }
-
-        // Colisão com a Raquete 1 (Esquerda)
-        if (bola_y == 4 && bola_x >= r1_x && bola_x <= r1_x + TAM_RAQUETE - 1) {
+        
+        if (vy < 0 && bola_y == 4 && bola_x >= r1_x &&
+            bola_x <= r1_x + TAM_RAQUETE - 1)
             vy = -vy;
-        }
-
-        // Colisão com a Raquete 2 (Direita)
-        if (bola_y == COLUNAS - 5 && bola_x >= r2_x && bola_x <= r2_x + TAM_RAQUETE - 1) {
+        
+        if (vy > 0 && bola_y == COLUNAS - 5 && bola_x >= r2_x &&
+            bola_x <= r2_x + TAM_RAQUETE - 1)
             vy = -vy;
-        }
 
         // Ponto do Jogador 2 (Bola passou da esquerda)
         if (bola_y <= 1) {
