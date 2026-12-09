@@ -15,6 +15,8 @@ int main(void) {
 
     init_screen(LINHAS, COLUNAS);
 
+    iniciar_interatividade();
+
     // Posições iniciais das raquetes na matriz
     int r1_x = 10;
     int r2_x = 10;
@@ -55,16 +57,22 @@ int main(void) {
         xyprintch(bola_x, bola_y, 'O');
 
         // Movimentação autônoma das raquetes (Simulação de jogo)
-        if (bola_x > r2_x + 1 && r2_x + TAM_RAQUETE - 1 < LINHAS - 2) {
-            r2_x++;
-        } else if (bola_x < r2_x + 1 && r2_x > 1) {
-            r2_x--;
-        }
-
-        if (bola_x > r1_x + 1 && r1_x + TAM_RAQUETE - 1 < LINHAS - 2) {
-            r1_x++;
-        } else if (bola_x < r1_x + 1 && r1_x > 1) {
-            r1_x--;
+        int tecla;
+        while ((tecla = ler_tecla()) != ERR) {
+            switch (tecla) {
+                case 'w': case 'W':
+                    mover_raquete(&r1_x, -1, TAM_RAQUETE, LINHAS);
+                    break;
+                case 's': case 'S':
+                    mover_raquete(&r1_x, 1, TAM_RAQUETE, LINHAS);
+                    break;
+                case KEY_UP:
+                    mover_raquete(&r2_x, -1, TAM_RAQUETE, LINHAS);
+                    break;
+                case KEY_DOWN:
+                    mover_raquete(&r2_x, 1, TAM_RAQUETE, LINHAS);
+                    break;
+            }
         }
 
         // Atualização da posição da bola
@@ -117,6 +125,7 @@ int main(void) {
     xyprint(12, 24, msg_placar);
 
     xyprint(15, 23, "Pressione qualquer tecla para sair...");
+    definir_espera(1);
     xygetch(15, 60);
 
     end_screen();
