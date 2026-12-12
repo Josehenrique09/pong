@@ -8,6 +8,7 @@
 #define LINHAS 24
 #define COLUNAS 80
 #define TAM_RAQUETE 4
+#define PONTOS_VITORIA 5
 
 int main(void) {
     setlocale(LC_ALL, "");
@@ -17,7 +18,9 @@ int main(void) {
 
     iniciar_interatividade();
 
-    // Posições iniciais das raquetes na matriz
+    int novamente;
+
+    do { // Posições iniciais das raquetes na matriz
     int r1_x = 10;
     int r2_x = 10;
 
@@ -32,8 +35,14 @@ int main(void) {
     // Placar
     int pontos_p1 = 0;
     int pontos_p2 = 0;
+}
 
-    for (int ciclo = 0; ciclo < 400; ciclo++) {
+   
+
+    int sair = 0;
+
+    while (!sair && pontos_p1 < PONTOS_VITORIA &&
+       pontos_p2 < PONTOS_VITORIA) {
         clear_screen();
 
         // Desenha a borda da quadra
@@ -72,8 +81,14 @@ int main(void) {
                 case KEY_DOWN:
                     mover_raquete(&r2_x, 1, TAM_RAQUETE, LINHAS);
                     break;
+                case 'q': case 'Q':
+                    sair = 1;
+                    break;
             }
         }
+
+        if(sair)
+            break;
 
         // Atualização da posição da bola
         bola_x += vx;
@@ -113,17 +128,25 @@ int main(void) {
     }
 
     // Tela de encerramento
+    if (sair) break;
+
     clear_screen();
+
     xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 1);
-    xyprint(10, 30, "=== FIM DE JOGO ===");
 
-    char msg_placar[80];
-    snprintf(msg_placar, sizeof(msg_placar), "Placar Final: P1 [%d] x [%d] P2", pontos_p1, pontos_p2);
-    xyprint(12, 24, msg_placar);
+    xyprint(10, 28, pontos_p1 == PONTOS_VITORIA ?
+            "Jogador 1 venceu!" : "Jogador 2 venceu!");
 
-    xyprint(15, 23, "Pressione qualquer tecla para sair...");
+    xyprintint(11, 25, "P1: %d", pontos_p1);
+    xyprintint(11, 45, "P2: %d", pontos_p2);
+
+    xyprint(13, 24, "Jogar novamente? S/N");
+
     definir_espera(1);
-    xygetch(15, 60);
+    do {
+        novamente = ler_tecla();
+    } while (novamente != 's' && novamente != 'S' &&
+            novamente != 'n' && novamente != 'N');
 
     end_screen();
     return 0;
