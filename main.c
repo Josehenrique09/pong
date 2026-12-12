@@ -18,6 +18,8 @@ int main(void) {
 
     iniciar_interatividade();
 
+    iniciar_cores();
+
     int novamente;
 
     do { // Posições iniciais das raquetes na matriz
@@ -49,21 +51,34 @@ int main(void) {
         xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
 
         // Renderiza Placar
+        ativar_cor(4);
+        
         xyprintint(1, 25, "P1: %d", pontos_p1);
         xyprint(1, 38, "|");
         xyprintint(1, 45, "P2: %d", pontos_p2);
 
+        desativar_cor(4);
         // Desenha a rede central pontilhada
         for (int i = 2; i < LINHAS - 1; i += 2) {
             xyprint(i, COLUNAS / 2, "|");
         }
 
         // Renderiza as Raquetes
+
+        ativar_cor(1);
         xyvline(3, r1_x, r1_x + TAM_RAQUETE - 1, "█");
+        desativar_cor(1);
+
+        ativar_cor(2);
         xyvline(COLUNAS - 4, r2_x, r2_x + TAM_RAQUETE - 1, "█");
+        desativar_cor(2);
 
         // Renderiza a Bola na matriz
+        ativar_cor(3);
+
         xyprintch(bola_x, bola_y, 'O');
+
+        desativar_cor(3);
 
         // Movimentação autônoma das raquetes (Simulação de jogo)
         int tecla;
