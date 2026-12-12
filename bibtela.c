@@ -260,3 +260,21 @@ void mover_raquete(int *posicao, int direcao, int tamanho, int linhas) {
 void definir_espera(int ativa) {
     nodelay(my_screen, ativa ? FALSE : TRUE);
 }  
+void iniciar_cores(void) {
+    if (has_colors()) {
+        start_color();
+
+        init_pair(1, COLOR_CYAN, COLOR_BLACK);
+        init_pair(2, COLOR_RED, COLOR_BLACK);
+        init_pair(3, COLOR_YELLOW, COLOR_BLACK);
+        init_pair(4, COLOR_GREEN, COLOR_BLACK);
+    }
+}
+void ativar_cor(int cor) {
+    if (has_colors())
+        wattron(my_screen, COLOR_PAIR(cor));
+}
+void desativar_cor(int cor) {
+    if (has_colors())
+        wattroff(my_screen, COLOR_PAIR(cor));
+}
