@@ -35,4 +35,7 @@ void iniciar_interatividade(void);
 int ler_tecla(void);
 void mover_raquete(int *posicao, int direcao, int tamanho, int linhas);
 void definir_espera(int ativa);
+void iniciar_cores(void);
+void ativar_cor(int cor);
+void desativar_cor(int cor);
 #endif

@@ -10,6 +10,30 @@
 #define TAM_RAQUETE 4
 #define PONTOS_VITORIA 5
 
+int menu(void) {
+    int opcao;
+
+    definir_espera(1);
+
+    do {
+        clear_screen();
+
+        xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
+
+        xyprint(5, 33, "PONG GAME");
+        xyprint(9, 25, "1 - Um jogador");
+        xyprint(11, 25, "2 - Dois jogadores");
+        xyprint(13, 25, "3 - Sair");
+
+        opcao = ler_tecla();
+
+    } while (opcao != '1' && opcao != '2' && opcao != '3');
+
+    definir_espera(0);
+
+    return opcao - '0';
+}
+
 int main(void) {
     setlocale(LC_ALL, "");
     srand((unsigned int) time(NULL));
@@ -17,6 +41,15 @@ int main(void) {
     init_screen(LINHAS, COLUNAS);
 
     iniciar_interatividade();
+
+    iniciar_cores();
+
+    int modo = menu();
+
+    if (modo == 3) {
+        end_screen();
+        return 0;
+    }
 
     int novamente;
 
@@ -49,21 +82,34 @@ int main(void) {
         xywindow(0, 0, LINHAS - 1, COLUNAS - 1, 2);
 
         // Renderiza Placar
+        ativar_cor(4);
+
         xyprintint(1, 25, "P1: %d", pontos_p1);
         xyprint(1, 38, "|");
         xyprintint(1, 45, "P2: %d", pontos_p2);
 
+        desativar_cor(4);
         // Desenha a rede central pontilhada
         for (int i = 2; i < LINHAS - 1; i += 2) {
             xyprint(i, COLUNAS / 2, "|");
         }
 
         // Renderiza as Raquetes
+
+        ativar_cor(1);
         xyvline(3, r1_x, r1_x + TAM_RAQUETE - 1, "█");
+        desativar_cor(1);
+
+        ativar_cor(2);
         xyvline(COLUNAS - 4, r2_x, r2_x + TAM_RAQUETE - 1, "█");
+        desativar_cor(2);
 
         // Renderiza a Bola na matriz
+        ativar_cor(3);
+
         xyprintch(bola_x, bola_y, 'O');
+
+        desativar_cor(3);
 
         // Movimentação autônoma das raquetes (Simulação de jogo)
         int tecla;
@@ -76,10 +122,12 @@ int main(void) {
                     mover_raquete(&r1_x, 1, TAM_RAQUETE, LINHAS);
                     break;
                 case KEY_UP:
+                    if (modo == 2)
                     mover_raquete(&r2_x, -1, TAM_RAQUETE, LINHAS);
                     break;
                 case KEY_DOWN:
-                    mover_raquete(&r2_x, 1, TAM_RAQUETE, LINHAS);
+                    if (modo == 2)
+                        mover_raquete(&r2_x, 1, TAM_RAQUETE, LINHAS);
                     break;
                 case 'q': case 'Q':
                     sair = 1;
@@ -89,6 +137,12 @@ int main(void) {
 
         if(sair)
             break;
+        if (modo == 1) {
+            if (bola_x > r2_x + 1)
+                mover_raquete(&r2_x, 1, TAM_RAQUETE, LINHAS);
+
+            else if (bola_x < r2_x + 1)
+                mover_raquete(&r2_x, -1, TAM_RAQUETE, LINHAS);
 
         // Atualização da posição da bola
         bola_x += vx;
