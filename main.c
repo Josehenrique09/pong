@@ -68,9 +68,7 @@ int main(void) {
     // Placar
     int pontos_p1 = 0;
     int pontos_p2 = 0;
-}
 
-   
 
     int sair = 0;
 
@@ -143,7 +141,7 @@ int main(void) {
 
             else if (bola_x < r2_x + 1)
                 mover_raquete(&r2_x, -1, TAM_RAQUETE, LINHAS);
-
+        }
         // Atualização da posição da bola
         bola_x += vx;
         bola_y += vy;
@@ -196,11 +194,16 @@ int main(void) {
 
     xyprint(13, 24, "Jogar novamente? S/N");
 
-    definir_espera(1);
-    do {
-        novamente = ler_tecla();
-    } while (novamente != 's' && novamente != 'S' &&
-            novamente != 'n' && novamente != 'N');
+        definir_espera(1);
+
+        do {
+            novamente = ler_tecla();
+        } while (novamente != 's' && novamente != 'S' &&
+                 novamente != 'n' && novamente != 'N');
+
+        definir_espera(0);
+
+    } while (novamente == 's' || novamente == 'S');
 
     end_screen();
     return 0;
