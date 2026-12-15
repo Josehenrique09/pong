@@ -25,6 +25,8 @@ int menu(void) {
         xyprint(11, 25, "2 - Dois jogadores");
         xyprint(13, 25, "3 - Sair");
 
+        atualizar_tela();
+
         opcao = ler_tecla();
 
     } while (opcao != '1' && opcao != '2' && opcao != '3');
@@ -108,6 +110,8 @@ int main(void) {
         xyprintch(bola_x, bola_y, 'O');
 
         desativar_cor(3);
+
+        atualizar_tela();
 
         // Movimentação autônoma das raquetes (Simulação de jogo)
         int tecla;
@@ -194,7 +198,11 @@ int main(void) {
 
     xyprint(13, 24, "Jogar novamente? S/N");
 
-        definir_espera(1);
+    atualizar_tela();
+
+    definir_espera(1);
+
+    flushinp();
 
         do {
             novamente = ler_tecla();

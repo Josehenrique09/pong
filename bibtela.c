@@ -38,7 +38,7 @@ void end_screen(void) {
  * 
  */
 void clear_screen(void) {
-    wclear(my_screen);
+    werase(my_screen);
 }
 
 
@@ -51,8 +51,9 @@ void clear_screen(void) {
  */
 void xygoto(int x, int y) {
     wmove(my_screen, x, y);
-    wrefresh(my_screen);
+
 }
+
 
 
 /**
@@ -66,7 +67,6 @@ void xygoto(int x, int y) {
  */
 int xyprint(int x, int y, const char* str) {
     mvwprintw(my_screen, x, y, "%s", str);
-    wrefresh(my_screen);
     return strlen(str);
 }
 
@@ -80,7 +80,6 @@ int xyprint(int x, int y, const char* str) {
  */
 void xyprintch(int x, int y, const char ch) {
     mvwaddch(my_screen, x, y, ch);
-    wrefresh(my_screen);
 }
 
 
@@ -95,7 +94,6 @@ void xyprintch(int x, int y, const char ch) {
  */
 void xyprintint(int x, int y, const char* mask, const int num) {
     mvwprintw(my_screen, x, y, mask, num);
-    wrefresh(my_screen);
 }
 
 
@@ -110,7 +108,6 @@ void xyprintint(int x, int y, const char* mask, const int num) {
  */
 void xyprintfloat(int x, int y, const char* mask, const float num) {
     mvwprintw(my_screen, x, y, mask, num);
-    wrefresh(my_screen);
 }
 
 /**
@@ -239,7 +236,7 @@ void xywindow(int x1, int y1, int x2, int y2, int border) {
     xyvline(y1, x1+1, x2-1, b[z+5]);
     xyvline(y2, x1+1, x2-1, b[z+5]);
 
-    wrefresh(my_screen);}
+    }
 void iniciar_interatividade(void) {
     noecho();
     curs_set(0);
@@ -277,4 +274,8 @@ void ativar_cor(int cor) {
 void desativar_cor(int cor) {
     if (has_colors())
         wattroff(my_screen, COLOR_PAIR(cor));
+}
+
+void atualizar_tela(void) {
+    wrefresh(my_screen);
 }
